@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Mutiara</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💌</text></svg>">
+</head>
+<body>
+    <div class="click-to-start-overlay" id="clickOverlay">
+        <div class="overlay-content">
+            <h2>Klik untuk Memulai Perjalanan</h2>
+            <p>Sebuah cerita tentang pandangan pertama, waktu yang berlalu, dan kejujuran setelah 5 tahun</p>
+            <button onclick="startExperience()">Klik Di Sini untuk Memulai</button>
+            <p class="small">Dengan mengklik, Anda mengizinkan video diputar otomatis</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <header class="main-header">
+            <h1 class="site-title">Untuk Mutiara</h1>
+            <p class="subtitle">Sebuah kilas balik dari sudut pandang yang mungkin tak pernah kamu duga</p>
+        </header>
+        
+        <main class="intro-content">
+            <div class="intro-box">
+                <div class="icon-wrapper">💭</div>
+                <h2>Halo, Mutia</h2>
+                <p class="intro-text">
+                    Ada sesuatu yang sudah lama ingin kusampaikan, tapi selalu saja terpendam dalam diam. 
+                    Melalui website sederhana ini, aku mencoba merangkai kata dan perasaan yang selama 5 tahun tak pernah bisa terucap.
+                </p>
+                <p class="intro-text">
+                    Ini adalah cerita tentang pandangan pertama di kelas 10, tiga tahun dalam diam, 
+                    dua kunjungan yang berarti, dan sebuah pengakuan yang akhirnya menemukan keberanian.
+                </p>
+                <p class="intro-text">
+                    Ini adalah confess kedua dariku. Yang pertama mungkin terlalu singkat. 
+                    Kali ini, aku ingin menyampaikan semuanya dengan lengkap.
+                </p>
+                
+                <div class="instructions">
+                    <p>📖 <strong>Cara membaca:</strong></p>
+                    <p>1. Klik tombol di bawah untuk mulai</p>
+                    <p>2. Di setiap halaman, ada video pendek dan cerita di bawahnya</p>
+                    <p>3. Gunakan tombol "Sebelumnya" / "Selanjutnya" untuk berpindah</p>
+                </div>
+            </div>
+            
+            <div class="navigation">
+                <a href="video1.html" class="nav-button start-button">
+                    Mulai Perjalanan Waktu
+                    <span class="button-icon">→</span>
+                </a>
+            </div>
+            
+            <div class="intro-footer">
+                <p class="footnote">— Sebuah pesan dari kenangan 2022-2026 —</p>
+            </div>
+        </main>
+    </div>
+    
+   <script>
+function startExperience() {
+    // 1. Simpan izin autoplay dengan suara
+    localStorage.setItem('autoplay_permission', 'granted');
+    localStorage.setItem('audio_permission', 'granted');
+    
+    // 2. Hapus overlay
+    document.getElementById('clickOverlay').style.display = 'none';
+    
+    // 3. UNMUTE SEMUA VIDEO di semua halaman (simpan preference)
+    localStorage.setItem('video_unmuted', 'true');
+    
+    // 4. Trigger user interaction event ke browser
+    const clickEvent = new MouseEvent('click', {
+        view: window,
+        bubbles: true,
+        cancelable: true
+    });
+    document.dispatchEvent(clickEvent);
+    
+    // 5. Redirect ke video1 dengan parameter unmute
+    setTimeout(() => {
+        window.location.href = 'video1.html?unmute=true';
+    }, 300);
+}
+
+// Cek jika user sudah memberikan izin sebelumnya
+if (localStorage.getItem('autoplay_permission') === 'granted') {
+    document.getElementById('clickOverlay').style.display = 'none';
+    
+    // Jika sudah ada izin audio, unmute video
+    if (localStorage.getItem('audio_permission') === 'granted') {
+        localStorage.setItem('video_unmuted', 'true');
+    }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026: Momen RS - Untuk Mutiara</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💌</text></svg>">
+</head>
+<body>
+    <div class="container">
+        <header class="video-header">
+            <div class="page-indicator">Bagian 3 dari 5</div>
+            <h1>2026: Dua Kunjungan yang Berarti</h1>
+            <div class="timeline">
+                <div class="timeline-dot"></div>
+                <div class="timeline-line"></div>
+                <div class="timeline-dot"></div>
+                <div class="timeline-line"></div>
+                <div class="timeline-dot active"></div>
+                <div class="timeline-line"></div>
+                <div class="timeline-dot"></div>
+                <div class="timeline-line"></div>
+                <div class="timeline-dot"></div>
+            </div>
+        </header>
+        
+        <main class="video-content">
+            <div class="video-wrapper">
+                <div class="video-container">
+                    <video id="videoPlayer3" controls playsinline preload="auto" class="main-video" autoplay muted>
+                        <source src="https://files.catbox.moe/bnxnn2.mp4" type="video/mp4">
+                        Browser Anda tidak mendukung pemutaran video.
+                    </video>
+            </div>
+            
+            <div class="narration-box">
+                <div class="narration-header">
+                    <span class="year-tag">2026</span>
+                    <h2>Ketika Kamu Datang</h2>
+                </div>
+                
+                <div class="narration-text">
+                    <p>Ini persis seperti wajahku saat kamu menjengukku di RS. Ekspresi bingung, kikuk, campur senang yang tidak bisa disembunyikan.</p>
+                    
+                    <p>Aku akan jujur: Aku <strong class="heartbeat">senang banget</strong> kamu datang, tapi juga <strong>deg-deg an dan bingung setengah mati</strong>. Jantungku berdebar kencang, pikiranku kosong. Kamu bawa teman, dan aku benar-benar tidak tahu harus berkata apa.</p>
+                    
+                    <div class="important-note">
+                        <p>⚠️ <strong>Bukan karena nyuekin</strong>, tapi karena grogi, kagok, dan terlalu bahagia sampai otak blank. Maaf ya kalau aku canggung banget waktu itu.</p>
+                    </div>
+                    
+                    <p>Yang paling kuingat: <strong>Kamulah yang menyelamatkan obrolan.</strong> Kamu yang mencari topik, kamu yang mencairkan keheningan. Aku cuma bisa diam, menikmati momen langka itu, sambil berusaha tidak terlihat terlalu nervous.</p>
+                    
+                    <p>Lalu kamu datang lagi. Ke rumahku. Dua kali kamu meluangkan waktu untuk seseorang yang hampir tak pernah bicara padamu. Itu membuatku tersentuh sekaligus malu. Malu karena selama ini aku diam, dan kamu justru menunjukkan kebaikan yang tulus.</p>
+                    
+                    <div class="highlight-box">
+                        <p>"Kunjunganmu adalah pengingat bahwa terkadang, orang yang paling berarti datang di saat kita paling tidak menduga."</p>
+                    </div>
+                    
+                    <p>Terima kasih sudah datang, terima kasih sudah berusaha ngobrol dengan orang canggung seperti aku saat itu. Momen-momen itu kubawa hingga sekarang, sebagai bukti bahwa kebaikan hatimu nyata.</p>
+                </div>
+            </div>
+        </main>
+        
+        <div class="navigation">
+            <a href="video2.html" class="nav-button secondary">
+                <span class="button-icon">←</span>
+                Sebelumnya
+            </a>
+            <a href="video4.html" class="nav-button primary">
+                Lanjut ke Perasaan
+                <span class="button-icon">→</span>
+            </a>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('visibilitychange', function() {
+            const video = document.getElementById('videoPlayer3');
+            if (document.hidden && !video.paused) video.pause();
+        });
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            const narrationBox = document.querySelector('.narration-text');
+            const heartbeatText = narrationBox.querySelector('.heartbeat');
+            
+            if (heartbeatText) {
+                setTimeout(() => {
+                    heartbeatText.classList.add('heartbeat');
+                    setTimeout(() => {
+                        heartbeatText.classList.remove('heartbeat');
+                    }, 3000);
+                }, 1000);
+            }
+        });
+    </script>
+</body>
+</html>

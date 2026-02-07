@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2023-2025: Harapan yang Bisu - Untuk Mutiara</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💌</text></svg>">
+</head>
+<body>
+    <div class="container">
+        <header class="video-header">
+            <div class="page-indicator">Bagian 2 dari 5</div>
+            <h1>2023-2025: Harapan yang Bisu</h1>
+            <div class="timeline">
+                <div class="timeline-dot"></div>
+                <div class="timeline-line"></div>
+                <div class="timeline-dot active"></div>
+                <div class="timeline-line"></div>
+                <div class="timeline-dot"></div>
+                <div class="timeline-line"></div>
+                <div class="timeline-dot"></div>
+                <div class="timeline-line"></div>
+                <div class="timeline-dot"></div>
+            </div>
+        </header>
+        
+        <main class="video-content">
+            <div class="video-wrapper">
+                <div class="video-container">
+                    <video id="videoPlayer2" controls playsinline preload="auto" class="main-video" autoplay muted>
+                        <source src="https://files.catbox.moe/c2c4lc.mp4" type="video/mp4">
+                        Browser Anda tidak mendukung pemutaran video.
+                    </video>
+                </div>
+            </div>
+            
+            <div class="narration-box">
+                <div class="narration-header">
+                    <span class="year-tag">2023-2025</span>
+                    <h2>Tiga Tahun dalam Diam</h2>
+                </div>
+                
+                <div class="narration-text">
+                    <p>Ini adalah ekspresi penyesalanku. Melihat video ini, aku ingat betapa banyak kesempatan yang berlalu begitu saja.</p>
+                    
+                    <p>Tiga tahun adalah waktu yang panjang untuk diam. Dari kelas 10 ke 11, lalu ke 12. Kita tetap sekelas, tapi seolah terpisah oleh tembok yang tak terlihat. Aku menyimpan ribuan pembukaan percakapan di kepalaku, tapi tak satu pun yang pernah keluar dari mulutku.</p>
+                    
+                    <p>Setiap hari aku berharap: "Mungkin besok." "Mungkin minggu depan." "Mungkin setelah ujian." Tapi "mungkin" itu berubah menjadi "tidak pernah". Aku terlalu banyak berpikir, terlalu takut akan penolakan, terlalu khawatir akan membuatmu tidak nyaman.</p>
+                    
+                    <p>Aku menyesal telah membiarkan semua waktu itu berlalu dalam kesunyian. Menyesal karena menjadi penonton dalam ceritaku sendiri. Menyesal karena tidak pernah memberanikan diri untuk sekadar bertanya, "Apa kabar?"</p>
+                    
+                    <div class="highlight-box">
+                        <p>"Penyesalan terbesar bukanlah tentang apa yang kita lakukan, tapi tentang apa yang tidak kita lakukan saat ada kesempatan."</p>
+                    </div>
+                    
+                    <p>Di balik ekspresi sedih ini, ada satu harapan kecil yang terus menyala: bahwa mungkin, suatu hari nanti, aku bisa mengubah penyesalan ini menjadi keberanian.</p>
+                </div>
+            </div>
+        </main>
+        
+        <div class="navigation">
+            <a href="video1.html" class="nav-button secondary">
+                <span class="button-icon">←</span>
+                Sebelumnya
+            </a>
+            <a href="video3.html" class="nav-button primary">
+                Lanjut ke Momen RS
+                <span class="button-icon">→</span>
+            </a>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('visibilitychange', function() {
+            const video = document.getElementById('videoPlayer2');
+            if (document.hidden && !video.paused) video.pause();
+        });
+    </script>
+</body>
+</html>
